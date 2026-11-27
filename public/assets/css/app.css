@@ -1,0 +1,191 @@
+/* public/assets/css/app.css : identité visuelle MonTuteur */
+
+:root {
+  --bleu-nuit: #1E2A4A;
+  --violet: #7C6FD6;
+  --violet-fonce: #6559C0;
+  --blanc: #FFFFFF;
+  --gris-fond: #F3F4F8;
+  --gris-bordure: #D9DCE6;
+  --texte: #1E2A4A;
+  --texte-doux: #5C6B99;
+
+  --attente: #B7791F;   --attente-fond: #FDF3DC;
+  --confirme: #2B5FC0;  --confirme-fond: #E3ECFB;
+  --realise: #2F855A;   --realise-fond: #E1F4EA;
+  --annule: #6B7280;    --annule-fond: #ECEDF0;
+  --paye: #1F6B45;      --paye-fond: #CFEEDD;
+
+  --rayon: 10px;
+  --ombre: 0 1px 3px rgba(30, 42, 74, 0.10);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  background: var(--gris-fond);
+  color: var(--texte);
+  line-height: 1.5;
+}
+
+/* ---------- Structure : menu latéral + contenu ---------- */
+.app { display: flex; min-height: 100vh; }
+
+.sidebar {
+  width: 250px;
+  flex-shrink: 0;
+  background: var(--bleu-nuit);
+  color: var(--blanc);
+  padding: 24px 16px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+.sidebar .logo { font-size: 1.4rem; font-weight: 700; margin: 0 8px 4px; }
+.sidebar .slogan { font-size: 0.8rem; opacity: 0.7; margin: 0 8px 24px; }
+
+.menu { list-style: none; margin: 0; padding: 0; }
+.menu-item {
+  display: block;
+  padding: 10px 12px;
+  border-radius: 8px;
+  color: var(--blanc);
+  text-decoration: none;
+}
+a.menu-item:hover { background: rgba(255, 255, 255, 0.10); }
+.menu-item--actif { background: var(--violet); font-weight: 600; }
+.menu-item--bientot { opacity: 0.4; cursor: not-allowed; }
+
+.contenu { flex: 1; padding: 32px; max-width: 1200px; }
+.contenu h1 { margin: 0 0 24px; font-size: 1.6rem; }
+
+/* ---------- Composants ---------- */
+.carte {
+  background: var(--blanc);
+  border: 1px solid var(--gris-bordure);
+  border-radius: var(--rayon);
+  box-shadow: var(--ombre);
+  padding: 20px;
+  margin-bottom: 20px;
+}
+.carte h2 { margin: 0 0 12px; font-size: 1.1rem; }
+
+.grille-indicateurs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.indicateur .valeur { font-size: 2rem; font-weight: 700; color: var(--violet); }
+.indicateur .legende { color: var(--texte-doux); font-size: 0.9rem; }
+
+.liste-simple { list-style: none; margin: 0; padding: 0; }
+.liste-simple li { padding: 10px 0; border-bottom: 1px solid var(--gris-bordure); }
+.liste-simple li:last-child { border-bottom: none; }
+
+.btn {
+  display: inline-block;
+  padding: 10px 18px;
+  border-radius: 8px;
+  border: 1px solid var(--violet);
+  background: var(--violet);
+  color: var(--blanc);
+  font-size: 0.95rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn:hover { background: var(--violet-fonce); }
+.btn--secondaire { background: var(--blanc); color: var(--violet); }
+.btn--secondaire:hover { background: var(--gris-fond); }
+
+/* Badges de statut */
+.badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.badge--attente { background: var(--attente-fond); color: var(--attente); }
+.badge--confirme { background: var(--confirme-fond); color: var(--confirme); }
+.badge--realise { background: var(--realise-fond); color: var(--realise); }
+.badge--annule { background: var(--annule-fond); color: var(--annule); text-decoration: line-through; }
+.badge--paye { background: var(--paye-fond); color: var(--paye); }
+
+/* ---------- Téléphone et tablette ---------- */
+@media (max-width: 800px) {
+  .app { flex-direction: column; }
+  .sidebar { width: 100%; height: auto; position: static; padding: 16px; }
+  .sidebar .slogan { margin-bottom: 12px; }
+  .menu { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
+  .menu-item { white-space: nowrap; }
+  .contenu { padding: 16px; }
+}
+
+/* ---------- Messages, filtres, tableaux, pagination ---------- */
+.alerte { padding: 12px 16px; border-radius: 8px; margin-bottom: 16px; border: 1px solid; }
+.alerte--succes { background: var(--realise-fond); color: var(--realise); border-color: var(--realise); }
+.alerte--erreur { background: #FDE8E8; color: #B42318; border-color: #B42318; }
+
+.filtres { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.filtres input[type="search"], .filtres select {
+  padding: 10px 12px; border: 1px solid var(--gris-bordure); border-radius: 8px;
+  font-size: 0.95rem; background: var(--blanc); color: var(--texte);
+}
+.filtres input[type="search"] { flex: 1; min-width: 220px; }
+
+.resume { color: var(--texte-doux); margin: 0 0 12px; }
+.table-wrap { overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; }
+.table th, .table td { text-align: left; padding: 12px; border-bottom: 1px solid var(--gris-bordure); white-space: nowrap; }
+.table th { background: var(--gris-fond); font-size: 0.85rem; color: var(--texte-doux); }
+.table th a { color: inherit; text-decoration: none; }
+.table th a:hover { color: var(--violet); }
+
+.btn--petit { padding: 6px 12px; font-size: 0.85rem; }
+.form-inline { display: inline; margin: 0; }
+
+.badge--actif { background: var(--realise-fond); color: var(--realise); }
+.badge--en_pause { background: var(--attente-fond); color: var(--attente); }
+.badge--archive { background: var(--annule-fond); color: var(--annule); }
+
+.pagination { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+.pagination a {
+  padding: 6px 12px; border: 1px solid var(--gris-bordure); border-radius: 8px;
+  color: var(--texte); text-decoration: none; background: var(--blanc);
+}
+.pagination a:hover { background: var(--gris-fond); }
+.pagination a.actif { background: var(--violet); color: var(--blanc); border-color: var(--violet); }
+
+/* ---------- Connexion et menu utilisateur ---------- */
+.login-page { display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 16px; }
+.login-carte {
+  width: 100%; max-width: 400px; background: var(--blanc);
+  border: 1px solid var(--gris-bordure); border-radius: var(--rayon);
+  box-shadow: var(--ombre); padding: 32px;
+}
+.login-carte .logo { font-size: 1.6rem; font-weight: 700; color: var(--bleu-nuit); margin: 0; }
+.login-carte .slogan { color: var(--texte-doux); margin: 0 0 24px; font-size: 0.9rem; }
+.login-carte h1 { font-size: 1.2rem; margin: 0 0 16px; }
+
+.champ { margin-bottom: 16px; }
+.champ label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 0.9rem; }
+.champ input {
+  width: 100%; padding: 10px 12px; border: 1px solid var(--gris-bordure);
+  border-radius: 8px; font-size: 1rem;
+}
+.champ input:focus { outline: 2px solid var(--violet); border-color: var(--violet); }
+.mdp-wrap { position: relative; }
+.mdp-wrap input { padding-right: 90px; }
+.mdp-bascule {
+  position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+  border: none; background: none; color: var(--violet); cursor: pointer;
+  font-size: 0.85rem; padding: 6px 8px;
+}
+.btn--plein { width: 100%; }
+
+.sidebar-pied { margin-top: 24px; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, 0.15); }
+.sidebar-user { font-size: 0.8rem; opacity: 0.7; margin: 0 8px 8px; word-break: break-all; }

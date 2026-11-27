@@ -1,0 +1,11 @@
+# Configuration sensible
+/config/config.php
+
+# Données privées et temporaires
+/storage/backups/
+/storage/logs/
+/storage/uploads/
+
+# Fichiers système
+.DS_Store
+Thumbs.db

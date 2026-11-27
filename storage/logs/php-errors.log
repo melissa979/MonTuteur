@@ -1,0 +1,16 @@
+[15-Oct-2026 22:44:22 Europe/Paris] PHP Warning:  require(C:\xampp\htdocs\montuteur/app/Views/eleves/index.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\montuteur\app\Core\Controller.php on line 18
+[15-Oct-2026 22:44:22 Europe/Paris] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\montuteur/app/Views/eleves/index.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\montuteur\app\Core\Controller.php:18
+Stack trace:
+#0 C:\xampp\htdocs\montuteur\app\Controllers\EleveController.php(34): Controller->render('eleves/index', Array, '\xC3\x89l\xC3\xA8ves')
+#1 C:\xampp\htdocs\montuteur\app\Core\Router.php(33): EleveController->index()
+#2 C:\xampp\htdocs\montuteur\public\index.php(21): Router->dispatch('index', '/montuteur/publ...')
+#3 {main}
+  thrown in C:\xampp\htdocs\montuteur\app\Core\Controller.php on line 18
+[15-Oct-2026 23:06:06 Europe/Paris] PHP Warning:  require(C:\xampp\htdocs\montuteur/app/Views/eleves/index.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\montuteur\app\Core\Controller.php on line 18
+[15-Oct-2026 23:06:06 Europe/Paris] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\montuteur/app/Views/eleves/index.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\montuteur\app\Core\Controller.php:18
+Stack trace:
+#0 C:\xampp\htdocs\montuteur\app\Controllers\EleveController.php(34): Controller->render('eleves/index', Array, '\xC3\x89l\xC3\xA8ves')
+#1 C:\xampp\htdocs\montuteur\app\Core\Router.php(33): EleveController->index()
+#2 C:\xampp\htdocs\montuteur\public\index.php(21): Router->dispatch('index', '/montuteur/publ...')
+#3 {main}
+  thrown in C:\xampp\htdocs\montuteur\app\Core\Controller.php on line 18

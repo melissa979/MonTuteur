@@ -1,0 +1,3 @@
+# Seul public/ doit etre accessible depuis le navigateur.
+RewriteEngine On
+RewriteRule ^(app|config|storage|tests|tools)(/|$) - [F,L]
